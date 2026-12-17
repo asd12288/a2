@@ -1,0 +1,29 @@
+first: {4, 2}
+second: {2, 7}
+union: {4, 2, 7}
+difference: {4}
+unary plus: {4, 2}
+unary minus: {-4, -2}
+same sets: 0
+unionAll: {4, 2, 7}
+live objects: 9
+empty: {}, size: 0
+contains 4: 1
+contains 9: 0
+equal sets: 1
+not equal sets: 1
+group +=: {4, 2, 7}
+self +=: {4, 2, 7}
+chained += int: {10, 11}
+chained += sets: {4, 2, 7}
+chained assignment: {2, 7}
+chained union: {4, 2, 7}
+original after copy change: {4, 2}
+copy after change: {4, 2, 9}
+original after assignment: {4, 2}
+assigned after self-assignment: {4, 2, 8}
+unionAll with size 0: {}
+first after unionAll: {4, 2}
+second after unionAll: {2, 7}
+live objects in scope: 10
+live objects after scope: 9
