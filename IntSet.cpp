@@ -120,45 +120,136 @@ namespace Sets
 
     IntSet &IntSet::operator+=(const IntSet &other)
     {
+
+        if (this == &other)
+        {
+            return *this;
+        }
+
+        for (int i = 0; i < other.elementCount; i++)
+        {
+
+            *this += other.elements[i];
+        }
+
+        return *this;
     }
 
     // Unary operators
     IntSet IntSet::operator+() const
     {
+        return *this;
     }
 
     IntSet IntSet::operator-() const
     {
+        IntSet temp = *this;
+
+        for (int i = 0; i < elementCount; i++)
+        {
+
+            temp.elements[i] = -elements[i];
+        }
+
+        return temp;
     }
 
     // Static functions
     IntSet IntSet::unionAll(const IntSet *sets, int size)
     {
+
+        IntSet temp;
+
+        for (int i = 0; i < size; i++)
+        {
+            temp += sets[i];
+        }
+
+        return temp;
     }
 
     int IntSet::getLiveObjects()
     {
+        return liveObjects;
     }
 
     // Non-member operators with friend access
     IntSet operator-(const IntSet &left, const IntSet &right)
     {
+        IntSet temp;
+
+        for (int i = 0; i < left.elementCount; i++)
+        {
+
+            if (!right.contains(left.elements[i]))
+            {
+                temp += left.elements[i];
+            }
+        }
+
+        return temp;
     }
 
     bool operator==(const IntSet &left, const IntSet &right)
     {
+
+        if (&left == &right)
+        {
+            return true;
+        }
+
+        if (left.elementCount != right.elementCount)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < left.elementCount; i++)
+        {
+
+            if (!left.contains(right.elements[i]))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     std::ostream &operator<<(std::ostream &os, const IntSet &set)
     {
+
+        os << "{";
+
+        for (int i = 0; i < set.elementCount; i++)
+        {
+            os << set.elements[i];
+            if (i != set.elementCount - 1)
+            {
+                os << ", ";
+            }
+        }
+
+        os << "}";
+
+        return os;
     }
 
     // Other non-member operators
     IntSet operator+(const IntSet &left, const IntSet &right)
     {
+
+        IntSet temp = left;
+        temp += right;
+        return temp;
     }
 
     bool operator!=(const IntSet &left, const IntSet &right)
     {
+
+        if (left == right)
+        {
+            return false;
+        }
+
+        return true;
     }
 }
