@@ -1,7 +1,8 @@
 #include <iostream>
 #include "IntSet.h"
 
-int main() {
+int main()
+{
     Sets::IntSet first;
     first += 4;
     first += 2;
@@ -68,7 +69,7 @@ int main() {
         Sets::IntSet assigned;
         assigned = first;
         assigned += 8;
-        Sets::IntSet& assignedAlias = assigned;
+        Sets::IntSet &assignedAlias = assigned;
         assigned = assignedAlias;
         std::cout << "original after assignment: " << first << '\n';
         std::cout << "assigned after self-assignment: " << assigned << '\n';
